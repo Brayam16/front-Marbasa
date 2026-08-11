@@ -1,0 +1,29 @@
+<section class="page-section auth-page auth-hero">
+  <div class="auth-card animate-fade-up">
+    <div class="auth-intro">
+      <span>Bienvenido de nuevo</span>
+      <h1>Inicia sesión en tu espacio de propiedades</h1>
+      <p>Accede a tu perfil, administra favoritos y encuentra tu próxima propiedad con facilidad.</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <label>
+        Correo electrónico
+        <input type="email" [(ngModel)]="email" name="email" required />
+      </label>
+      <label>
+        Contraseña
+        <div class="password-row">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" required />
+          <button type="button" class="toggle-password" (click)="togglePassword()">
+            {{ showPassword ? 'Ocultar' : 'Mostrar' }}
+          </button>
+        </div>
+      </label>
+      <button type="submit" class="button primary">Entrar</button>
+      <button type="button" class="button secondary" (click)="goToRegister()">Registrarse</button>
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <p class="helper-text">¿No tienes cuenta? <a routerLink="/register">Crea una aquí</a></p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+<section class="page-section auth-page auth-hero">
+  <div class="auth-card animate-fade-up">
+    <div class="auth-intro">
+      <span>Empieza tu viaje</span>
+      <h1>Crea tu cuenta Marbasa</h1>
+      <p>Regístrate para guardar favoritos, recibir alertas y administrar tus propiedades con elegancia.</p>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <label>
+        Nombre completo
+        <input type="text" [(ngModel)]="name" name="name" required />
+      </label>
+      <label>
+        Correo electrónico
+        <input type="email" [(ngModel)]="email" name="email" required />
+      </label>
+      <label>
+        Contraseña
+        <div class="password-row">
+          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" required />
+          <button type="button" class="toggle-password" (click)="togglePassword()" aria-label="Mostrar contraseña">
+            <span *ngIf="showPassword">Ocultar</span>
+            <span *ngIf="!showPassword">Ver</span>
+          </button>
+        </div>
+      </label>
+
+      <button type="submit" class="button primary">Crear cuenta</button>
+      <button type="button" class="button secondary" routerLink="/login">Ya tengo cuenta</button>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+      <p class="helper-text">Al registrarte aceptas los términos y condiciones.</p>
+    </form>
+  </div>
+</section>

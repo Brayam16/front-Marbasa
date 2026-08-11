@@ -1,0 +1,128 @@
+.auth-hero {
+  min-height: calc(100vh - 180px);
+  display: grid;
+  place-items: center;
+  padding: 60px 0;
+  background: radial-gradient(circle at top left, rgba(52, 160, 164, 0.18), transparent 28%),
+    linear-gradient(180deg, #ffffff 0%, #f1f9fb 100%);
+}
+
+.auth-card {
+  width: min(100%, 520px);
+  background: #ffffff;
+  border: 1px solid rgba(52, 160, 164, 0.18);
+  backdrop-filter: blur(18px);
+  border-radius: 32px;
+  padding: 42px 36px;
+  box-shadow: 0 40px 90px rgba(2, 30, 48, 0.12);
+  display: grid;
+  gap: 28px;
+}
+
+.auth-intro span {
+  display: inline-flex;
+  color: #007f7f;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.auth-intro h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 3vw, 3rem);
+  line-height: 1.05;
+  color: #073b4c;
+}
+
+.auth-intro p {
+  margin: 0;
+  color: #4d6b7a;
+  line-height: 1.8;
+}
+
+.auth-card form {
+  display: grid;
+  gap: 18px;
+}
+
+.auth-card label {
+  display: grid;
+  gap: 10px;
+  font-weight: 600;
+  color: #0b3c49;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid rgba(8, 97, 114, 0.12);
+  border-radius: 16px;
+  font-size: 1rem;
+  background: #f7fcff;
+  color: #073b4c;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.auth-card input::placeholder {
+  color: rgba(8, 59, 76, 0.4);
+}
+
+.auth-card input:focus {
+  outline: none;
+  border-color: #34a0a4;
+  box-shadow: 0 0 0 4px rgba(52, 160, 164, 0.16);
+}
+
+.password-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.toggle-password {
+  border: 1px solid rgba(8, 97, 114, 0.14);
+  background: #eef9fb;
+  border-radius: 16px;
+  padding: 0 18px;
+  color: #073b4c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button.primary,
+.button.secondary {
+  width: 100%;
+}
+
+.button.primary {
+  background: #34a0a4;
+  color: #ffffff;
+}
+
+.button.secondary {
+  background: #ffffff;
+  color: #073b4c;
+  border: 1px solid rgba(8, 97, 114, 0.16);
+}
+
+.button.primary:hover,
+.button.secondary:hover,
+.toggle-password:hover {
+  transform: translateY(-1px);
+}
+
+.helper-text {
+  margin: 0;
+  color: #4d6b7a;
+}
+
+.helper-text a {
+  color: #34a0a4;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.error {
+  color: #d62828;
+}
