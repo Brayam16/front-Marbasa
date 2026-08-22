@@ -1,0 +1,683 @@
+<!-- =========================================================
+     DETALLE DE PROPIEDAD
+========================================================= -->
+
+<ng-container *ngIf="property as property">
+
+
+  <!-- =========================================================
+       HERO / IMAGEN PRINCIPAL
+  ========================================================== -->
+
+  <section class="relative min-h-[620px] overflow-hidden bg-[#011f1a]">
+
+    <img
+      [src]="property.image"
+      [alt]="property.title"
+      class="absolute inset-0 h-full w-full object-cover"
+    />
+
+    <div
+      class="absolute inset-0 bg-gradient-to-t from-[#011f1a]/95 via-[#011f1a]/45 to-[#011f1a]/20"
+    ></div>
+
+
+    <div
+      class="relative z-10 mx-auto flex min-h-[620px] w-[calc(100%-30px)] max-w-7xl items-end pb-16 pt-40 md:w-[calc(100%-80px)] md:pb-20"
+    >
+
+      <div class="max-w-5xl">
+
+        <!-- REGRESAR -->
+
+        <a
+          routerLink="/comprar"
+          class="mb-8 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white/70 transition hover:text-[#e5c989]"
+        >
+          <span>←</span>
+          Volver a propiedades
+        </a>
+
+
+        <!-- STATUS -->
+
+        <div class="mb-5 flex flex-wrap items-center gap-3">
+
+          <span
+            class="bg-[#d2aa63] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-[#022b24]"
+          >
+            {{ property.status }}
+          </span>
+
+          <span
+            class="text-xs font-bold uppercase tracking-[0.14em] text-white/70"
+          >
+            {{ property.type }}
+          </span>
+
+        </div>
+
+
+        <!-- UBICACIÓN -->
+
+        <span
+          class="mb-4 block text-xs font-bold uppercase tracking-[0.18em] text-[#e5c989]"
+        >
+          {{ property.location }}
+        </span>
+
+
+        <!-- TÍTULO -->
+
+        <h1
+          class="max-w-5xl font-serif text-5xl font-normal leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-8xl"
+        >
+          {{ property.title }}
+        </h1>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       INFORMACIÓN PRINCIPAL
+  ========================================================== -->
+
+  <section class="bg-[#f5f1e9] px-4 py-20 md:px-10 md:py-28">
+
+    <div
+      class="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-[1.45fr_0.55fr] lg:gap-20"
+    >
+
+
+      <!-- =====================================================
+           INFORMACIÓN
+      ====================================================== -->
+
+      <div>
+
+        <span
+          class="mb-4 block text-xs font-bold uppercase tracking-[0.18em] text-[#d2aa63]"
+        >
+          MARBASA · PROPIEDAD
+        </span>
+
+
+        <h2
+          class="max-w-3xl font-serif text-4xl font-normal leading-none tracking-[-0.04em] text-[#022b24] sm:text-5xl lg:text-6xl"
+        >
+          Una propiedad diseñada
+
+          <span
+            class="block italic text-[#07382f]"
+          >
+            para disfrutarse.
+          </span>
+        </h2>
+
+
+        <p
+          class="mt-8 max-w-3xl text-base leading-8 text-[#72807b]"
+        >
+          {{ property.description }}
+        </p>
+
+
+        <p
+          class="mt-5 max-w-3xl text-base leading-8 text-[#72807b]"
+        >
+          Esta propiedad representa una oportunidad para quienes
+          buscan combinar ubicación, comodidad, diseño y valor
+          patrimonial dentro de Acapulco.
+        </p>
+
+
+        <!-- =====================================================
+             CARACTERÍSTICAS
+        ====================================================== -->
+
+        <div
+          class="mt-12 grid grid-cols-2 border-y border-[#07382f]/10 sm:grid-cols-4"
+        >
+
+          <!-- RECÁMARAS -->
+
+          <div
+            class="border-b border-r border-[#07382f]/10 p-6 sm:border-b-0"
+          >
+
+            <span
+              class="mb-3 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#72807b]"
+            >
+              Recámaras
+            </span>
+
+            <strong
+              class="font-serif text-3xl font-normal text-[#022b24]"
+            >
+              {{ property.bedrooms }}
+            </strong>
+
+          </div>
+
+
+          <!-- BAÑOS -->
+
+          <div
+            class="border-b border-[#07382f]/10 p-6 sm:border-b-0 sm:border-r"
+          >
+
+            <span
+              class="mb-3 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#72807b]"
+            >
+              Baños
+            </span>
+
+            <strong
+              class="font-serif text-3xl font-normal text-[#022b24]"
+            >
+              {{ property.bathrooms }}
+            </strong>
+
+          </div>
+
+
+          <!-- ÁREA -->
+
+          <div
+            class="border-r border-[#07382f]/10 p-6"
+          >
+
+            <span
+              class="mb-3 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#72807b]"
+            >
+              Superficie
+            </span>
+
+            <strong
+              class="font-serif text-3xl font-normal text-[#022b24]"
+            >
+              {{ property.area }}
+              <small class="text-base">
+                m²
+              </small>
+            </strong>
+
+          </div>
+
+
+          <!-- TIPO -->
+
+          <div class="p-6">
+
+            <span
+              class="mb-3 block text-[10px] font-bold uppercase tracking-[0.14em] text-[#72807b]"
+            >
+              Tipo
+            </span>
+
+            <strong
+              class="font-serif text-2xl font-normal text-[#022b24]"
+            >
+              {{ property.type }}
+            </strong>
+
+          </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             DESCRIPCIÓN
+        ====================================================== -->
+
+        <div class="mt-16">
+
+          <span
+            class="mb-4 block font-serif italic text-[#d2aa63]"
+          >
+            01
+          </span>
+
+          <h2
+            class="font-serif text-4xl font-normal tracking-[-0.03em] text-[#022b24]"
+          >
+            Sobre la propiedad
+          </h2>
+
+
+          <div
+            class="mt-7 max-w-3xl space-y-5 text-sm leading-7 text-[#72807b] sm:text-base sm:leading-8"
+          >
+
+            <p>
+              Una propuesta residencial creada para quienes
+              valoran los espacios amplios, la privacidad
+              y una ubicación privilegiada en Acapulco.
+            </p>
+
+            <p>
+              Su distribución permite integrar las áreas interiores
+              y exteriores, ofreciendo una experiencia cómoda tanto
+              para residencia habitual como para temporadas de descanso.
+            </p>
+
+            <p>
+              La selección de esta propiedad responde a la visión
+              MARBASA: identificar inmuebles que combinen experiencia,
+              diseño y potencial patrimonial.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <!-- =====================================================
+             AMENIDADES
+        ====================================================== -->
+
+        <div class="mt-16">
+
+          <span
+            class="mb-4 block font-serif italic text-[#d2aa63]"
+          >
+            02
+          </span>
+
+          <h2
+            class="font-serif text-4xl font-normal tracking-[-0.03em] text-[#022b24]"
+          >
+            Características destacadas
+          </h2>
+
+
+          <div
+            class="mt-8 grid grid-cols-1 gap-px bg-[#07382f]/10 sm:grid-cols-2"
+          >
+
+            <div
+              class="flex items-center gap-4 bg-[#f5f1e9] p-5"
+            >
+
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-[#d2aa63]/50 text-[#d2aa63]"
+              >
+                ✓
+              </span>
+
+              <span class="text-sm text-[#162c27]">
+                Espacios amplios
+              </span>
+
+            </div>
+
+
+            <div
+              class="flex items-center gap-4 bg-[#f5f1e9] p-5"
+            >
+
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-[#d2aa63]/50 text-[#d2aa63]"
+              >
+                ✓
+              </span>
+
+              <span class="text-sm text-[#162c27]">
+                Excelente ubicación
+              </span>
+
+            </div>
+
+
+            <div
+              class="flex items-center gap-4 bg-[#f5f1e9] p-5"
+            >
+
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-[#d2aa63]/50 text-[#d2aa63]"
+              >
+                ✓
+              </span>
+
+              <span class="text-sm text-[#162c27]">
+                Diseño contemporáneo
+              </span>
+
+            </div>
+
+
+            <div
+              class="flex items-center gap-4 bg-[#f5f1e9] p-5"
+            >
+
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-[#d2aa63]/50 text-[#d2aa63]"
+              >
+                ✓
+              </span>
+
+              <span class="text-sm text-[#162c27]">
+                Potencial patrimonial
+              </span>
+
+            </div>
+
+
+            <div
+              class="flex items-center gap-4 bg-[#f5f1e9] p-5"
+            >
+
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-[#d2aa63]/50 text-[#d2aa63]"
+              >
+                ✓
+              </span>
+
+              <span class="text-sm text-[#162c27]">
+                Áreas exteriores
+              </span>
+
+            </div>
+
+
+            <div
+              class="flex items-center gap-4 bg-[#f5f1e9] p-5"
+            >
+
+              <span
+                class="flex h-10 w-10 items-center justify-center rounded-full border border-[#d2aa63]/50 text-[#d2aa63]"
+              >
+                ✓
+              </span>
+
+              <span class="text-sm text-[#162c27]">
+                Entorno residencial
+              </span>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- =====================================================
+           SIDEBAR PRECIO / CONTACTO
+      ====================================================== -->
+
+      <aside>
+
+        <div
+          class="sticky top-28 overflow-hidden bg-[#022b24] shadow-[0_25px_60px_rgba(1,31,26,0.16)]"
+        >
+
+          <div class="p-8">
+
+            <span
+              class="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#d2aa63]"
+            >
+              Precio de venta
+            </span>
+
+            <strong
+              class="block font-serif text-4xl font-normal leading-tight text-white"
+            >
+              {{ property.price }}
+            </strong>
+
+
+            <div
+              class="my-8 h-px bg-white/10"
+            ></div>
+
+
+            <span
+              class="mb-2 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#d2aa63]"
+            >
+              Ubicación
+            </span>
+
+            <p
+              class="m-0 text-sm leading-6 text-white/70"
+            >
+              {{ property.location }}
+            </p>
+
+
+            <div
+              class="my-8 h-px bg-white/10"
+            ></div>
+
+
+            <p
+              class="text-sm leading-7 text-white/65"
+            >
+              ¿Te interesa esta propiedad? Nuestro equipo puede
+              brindarte más información y ayudarte a conocerla.
+            </p>
+
+
+            <a
+              routerLink="/contacto"
+              class="mt-7 flex min-h-[54px] w-full items-center justify-center bg-[#d2aa63] px-6 text-center text-xs font-bold uppercase tracking-[0.08em] text-[#022b24] transition duration-300 hover:bg-[#e5c989]"
+            >
+              Solicitar información
+            </a>
+
+
+            <a
+              routerLink="/contacto"
+              class="mt-3 flex min-h-[54px] w-full items-center justify-center border border-white/20 px-6 text-center text-xs font-bold uppercase tracking-[0.08em] text-white transition duration-300 hover:border-[#d2aa63] hover:text-[#e5c989]"
+            >
+              Hablar con un asesor
+            </a>
+
+          </div>
+
+
+          <div
+            class="border-t border-white/10 bg-[#011f1a] px-8 py-6"
+          >
+
+            <span
+              class="text-[10px] font-bold uppercase tracking-[0.14em] text-white/40"
+            >
+              MARBASA Grupo Inmobiliario
+            </span>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       IMAGEN / EXPERIENCIA
+  ========================================================== -->
+
+  <section
+    class="grid min-h-[650px] grid-cols-1 lg:grid-cols-2"
+  >
+
+    <div
+      class="relative min-h-[450px] overflow-hidden"
+    >
+
+      <img
+        [src]="property.image"
+        [alt]="property.title"
+        class="absolute inset-0 h-full w-full object-cover transition duration-700 hover:scale-105"
+      />
+
+    </div>
+
+
+    <div
+      class="flex items-center bg-[#07382f] px-6 py-20 sm:px-12 lg:px-20"
+    >
+
+      <div class="max-w-xl">
+
+        <span
+          class="mb-5 block text-xs font-bold uppercase tracking-[0.18em] text-[#d2aa63]"
+        >
+          Vivir Acapulco
+        </span>
+
+        <h2
+          class="font-serif text-4xl font-normal leading-none tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl"
+        >
+          Un espacio para
+
+          <span
+            class="block italic text-[#e5c989]"
+          >
+            vivir experiencias.
+          </span>
+        </h2>
+
+
+        <p
+          class="mt-7 text-sm leading-7 text-white/65 sm:text-base sm:leading-8"
+        >
+          Acapulco combina mar, clima, gastronomía y una amplia
+          oferta residencial. Esta propiedad ha sido seleccionada
+          pensando en quienes buscan disfrutar de ese estilo de vida
+          y al mismo tiempo construir patrimonio.
+        </p>
+
+
+        <a
+          routerLink="/contacto"
+          class="mt-8 inline-flex min-h-[52px] items-center justify-center bg-[#d2aa63] px-7 text-xs font-bold uppercase tracking-[0.08em] text-[#022b24] transition hover:bg-[#e5c989]"
+        >
+          Agendar una visita
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================================================
+       CTA FINAL
+  ========================================================== -->
+
+  <section
+    class="bg-[#f5f1e9] px-4 py-24 md:px-10 md:py-32"
+  >
+
+    <div
+      class="mx-auto max-w-5xl text-center"
+    >
+
+      <span
+        class="mb-5 block text-xs font-bold uppercase tracking-[0.18em] text-[#d2aa63]"
+      >
+        MARBASA
+      </span>
+
+
+      <h2
+        class="font-serif text-4xl font-normal leading-none tracking-[-0.04em] text-[#022b24] sm:text-5xl lg:text-7xl"
+      >
+        ¿Esta propiedad
+
+        <span
+          class="block italic text-[#07382f]"
+        >
+          puede ser para ti?
+        </span>
+      </h2>
+
+
+      <p
+        class="mx-auto mt-7 max-w-2xl text-sm leading-7 text-[#72807b] sm:text-base"
+      >
+        Conoce más detalles, solicita información o agenda
+        una visita con nuestro equipo.
+      </p>
+
+
+      <div
+        class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      >
+
+        <a
+          routerLink="/contacto"
+          class="inline-flex min-h-[54px] items-center justify-center bg-[#d2aa63] px-8 text-xs font-bold uppercase tracking-[0.08em] text-[#022b24] transition hover:bg-[#e5c989]"
+        >
+          Solicitar información
+        </a>
+
+
+        <a
+          routerLink="/comprar"
+          class="inline-flex min-h-[54px] items-center justify-center border border-[#07382f]/25 px-8 text-xs font-bold uppercase tracking-[0.08em] text-[#07382f] transition hover:border-[#07382f] hover:bg-[#07382f] hover:text-white"
+        >
+          Ver más propiedades
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</ng-container>
+
+
+<!-- =========================================================
+     PROPIEDAD NO ENCONTRADA
+========================================================= -->
+
+<section
+  *ngIf="!property"
+  class="flex min-h-[75vh] items-center justify-center bg-[#f5f1e9] px-5 pt-28"
+>
+
+  <div class="max-w-2xl text-center">
+
+    <span
+      class="mb-5 block font-serif text-6xl italic text-[#d2aa63]"
+    >
+      404
+    </span>
+
+    <h1
+      class="font-serif text-4xl font-normal tracking-[-0.04em] text-[#022b24] sm:text-6xl"
+    >
+      Propiedad no encontrada
+    </h1>
+
+    <p
+      class="mx-auto mt-5 max-w-lg text-sm leading-7 text-[#72807b]"
+    >
+      La propiedad que estás buscando no se encuentra
+      disponible en nuestro catálogo de ejemplo.
+    </p>
+
+    <a
+      routerLink="/comprar"
+      class="mt-8 inline-flex min-h-[52px] items-center justify-center bg-[#d2aa63] px-8 text-xs font-bold uppercase tracking-[0.08em] text-[#022b24]"
+    >
+      Volver a comprar
+    </a>
+
+  </div>
+
+</section>

@@ -1,29 +1,310 @@
-<section class="page-section auth-page auth-hero">
-  <div class="auth-card animate-fade-up">
-    <div class="auth-intro">
-      <span>Bienvenido de nuevo</span>
-      <h1>Inicia sesión en tu espacio de propiedades</h1>
-      <p>Accede a tu perfil, administra favoritos y encuentra tu próxima propiedad con facilidad.</p>
+<section
+  class="relative min-h-screen overflow-hidden bg-[#f5f1e9]"
+>
+
+  <!-- Fondo -->
+  <div
+    class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90')] bg-cover bg-center"
+  ></div>
+
+  <div
+    class="absolute inset-0 bg-gradient-to-r from-[#011f1a]/95 via-[#011f1a]/80 to-[#011f1a]/45"
+  ></div>
+
+
+  <!-- CONTENIDO -->
+  <div
+    class="relative z-10 mx-auto flex min-h-screen w-[calc(100%-30px)] max-w-7xl items-center py-28 md:w-[calc(100%-80px)]"
+  >
+
+    <div
+      class="grid w-full grid-cols-1 gap-12 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:gap-24"
+    >
+
+      <!-- =====================================================
+           INTRO
+      ====================================================== -->
+
+      <div class="max-w-3xl">
+
+        <span
+          class="mb-5 block text-xs font-bold uppercase tracking-[0.18em] text-[#d2aa63]"
+        >
+          MARBASA · ACCESO
+        </span>
+
+        <h1
+          class="font-serif text-5xl font-normal leading-[0.98] tracking-[-0.04em] text-white sm:text-6xl lg:text-7xl"
+        >
+          Tu espacio inmobiliario
+
+          <span class="block italic text-[#e5c989]">
+            comienza aquí.
+          </span>
+        </h1>
+
+        <p
+          class="mt-7 max-w-xl text-sm leading-7 text-white/70 sm:text-base sm:leading-8"
+        >
+          Inicia sesión para acceder a tu perfil,
+          administrar tus propiedades favoritas y continuar
+          explorando oportunidades en Acapulco.
+        </p>
+
+
+        <!-- DETALLES -->
+
+        <div
+          class="mt-10 hidden max-w-xl grid-cols-3 border-y border-white/10 py-7 md:grid"
+        >
+
+          <div>
+
+            <span
+              class="block text-[9px] font-bold uppercase tracking-[0.14em] text-[#d2aa63]"
+            >
+              Propiedades
+            </span>
+
+            <strong
+              class="mt-2 block font-serif text-xl font-normal text-white"
+            >
+              Favoritas
+            </strong>
+
+          </div>
+
+
+          <div class="border-l border-white/10 pl-6">
+
+            <span
+              class="block text-[9px] font-bold uppercase tracking-[0.14em] text-[#d2aa63]"
+            >
+              Seguimiento
+            </span>
+
+            <strong
+              class="mt-2 block font-serif text-xl font-normal text-white"
+            >
+              Personal
+            </strong>
+
+          </div>
+
+
+          <div class="border-l border-white/10 pl-6">
+
+            <span
+              class="block text-[9px] font-bold uppercase tracking-[0.14em] text-[#d2aa63]"
+            >
+              Mercado
+            </span>
+
+            <strong
+              class="mt-2 block font-serif text-xl font-normal text-white"
+            >
+              Acapulco
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================================
+           LOGIN CARD
+      ====================================================== -->
+
+      <div
+        class="w-full bg-white p-6 shadow-[0_30px_80px_rgba(0,0,0,0.25)] sm:p-9 lg:p-11"
+      >
+
+        <!-- HEADER -->
+
+        <div class="mb-9">
+
+          <span
+            class="mb-3 block text-[10px] font-bold uppercase tracking-[0.16em] text-[#d2aa63]"
+          >
+            Bienvenido de nuevo
+          </span>
+
+          <h2
+            class="font-serif text-3xl font-normal leading-tight tracking-[-0.03em] text-[#022b24] sm:text-4xl"
+          >
+            Inicia sesión
+          </h2>
+
+          <p
+            class="mt-3 text-sm leading-6 text-[#72807b]"
+          >
+            Ingresa tus datos para acceder a tu cuenta MARBASA.
+          </p>
+
+        </div>
+
+
+        <!-- FORMULARIO -->
+
+        <form
+          (ngSubmit)="onSubmit()"
+          class="space-y-6"
+        >
+
+          <!-- EMAIL -->
+
+          <div>
+
+            <label
+              for="email"
+              class="mb-2 block text-[10px] font-bold uppercase tracking-[0.12em] text-[#07382f]"
+            >
+              Correo electrónico
+            </label>
+
+            <input
+              id="email"
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="correo@ejemplo.com"
+              class="min-h-[54px] w-full border border-[#07382f]/15 bg-[#f5f1e9] px-4 text-sm text-[#162c27] outline-none transition placeholder:text-[#8b9692] focus:border-[#d2aa63] focus:bg-white"
+            />
+
+          </div>
+
+
+          <!-- PASSWORD -->
+
+          <div>
+
+            <label
+              for="password"
+              class="mb-2 block text-[10px] font-bold uppercase tracking-[0.12em] text-[#07382f]"
+            >
+              Contraseña
+            </label>
+
+            <div class="relative">
+
+              <input
+                id="password"
+                [type]="showPassword ? 'text' : 'password'"
+                [(ngModel)]="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="Ingresa tu contraseña"
+                class="min-h-[54px] w-full border border-[#07382f]/15 bg-[#f5f1e9] px-4 pr-24 text-sm text-[#162c27] outline-none transition placeholder:text-[#8b9692] focus:border-[#d2aa63] focus:bg-white"
+              />
+
+              <button
+                type="button"
+                (click)="togglePassword()"
+                class="absolute right-4 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-[0.08em] text-[#07382f] transition hover:text-[#d2aa63]"
+              >
+                {{ showPassword ? 'Ocultar' : 'Mostrar' }}
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <!-- ERROR -->
+
+          <div
+            *ngIf="error"
+            class="border-l-2 border-red-500 bg-red-50 px-4 py-3"
+          >
+
+            <p
+              class="m-0 text-sm leading-6 text-red-700"
+            >
+              {{ error }}
+            </p>
+
+          </div>
+
+
+          <!-- LOGIN -->
+
+          <button
+            type="submit"
+            class="flex min-h-[54px] w-full items-center justify-center bg-[#07382f] px-7 text-xs font-bold uppercase tracking-[0.1em] text-white transition duration-300 hover:bg-[#022b24]"
+          >
+            Entrar
+          </button>
+
+
+          <!-- SEPARADOR -->
+
+          <div class="flex items-center gap-4 py-1">
+
+            <div class="h-px flex-1 bg-[#07382f]/10"></div>
+
+            <span
+              class="text-[9px] font-bold uppercase tracking-[0.13em] text-[#8b9692]"
+            >
+              O
+            </span>
+
+            <div class="h-px flex-1 bg-[#07382f]/10"></div>
+
+          </div>
+
+
+          <!-- REGISTRO -->
+
+          <button
+            type="button"
+            (click)="goToRegister()"
+            class="flex min-h-[54px] w-full items-center justify-center border border-[#07382f]/25 bg-transparent px-7 text-xs font-bold uppercase tracking-[0.1em] text-[#07382f] transition duration-300 hover:border-[#07382f] hover:bg-[#07382f] hover:text-white"
+          >
+            Crear una cuenta
+          </button>
+
+
+          <!-- HELPER -->
+
+          <p
+            class="m-0 pt-2 text-center text-xs leading-6 text-[#72807b]"
+          >
+            ¿No tienes cuenta?
+
+            <a
+              routerLink="/registro"
+              class="font-bold text-[#07382f] transition hover:text-[#d2aa63]"
+            >
+              Regístrate aquí
+            </a>
+          </p>
+
+        </form>
+
+
+        <!-- FOOTER CARD -->
+
+        <div
+          class="mt-9 border-t border-[#07382f]/10 pt-6"
+        >
+
+          <p
+            class="m-0 text-center text-[10px] uppercase tracking-[0.1em] text-[#8b9692]"
+          >
+            MARBASA Grupo Inmobiliario · Acapulco
+          </p>
+
+        </div>
+
+      </div>
+
     </div>
 
-    <form (ngSubmit)="onSubmit()">
-      <label>
-        Correo electrónico
-        <input type="email" [(ngModel)]="email" name="email" required />
-      </label>
-      <label>
-        Contraseña
-        <div class="password-row">
-          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" required />
-          <button type="button" class="toggle-password" (click)="togglePassword()">
-            {{ showPassword ? 'Ocultar' : 'Mostrar' }}
-          </button>
-        </div>
-      </label>
-      <button type="submit" class="button primary">Entrar</button>
-      <button type="button" class="button secondary" (click)="goToRegister()">Registrarse</button>
-      <p class="error" *ngIf="error">{{ error }}</p>
-      <p class="helper-text">¿No tienes cuenta? <a routerLink="/register">Crea una aquí</a></p>
-    </form>
   </div>
+
 </section>

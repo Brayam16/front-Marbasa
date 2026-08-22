@@ -1,31 +1,16 @@
-html, body {
-  margin: 0;
-  min-height: 100%;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  background: #f8fcff;
-  color: #073b4c;
-}
+:root {
+  --marbasa-green: #07382f;
+  --marbasa-green-dark: #022b24;
+  --marbasa-green-deep: #01251f;
 
-* {
-  box-sizing: border-box;
-}
+  --marbasa-gold: #d2aa63;
+  --marbasa-gold-light: #e3c481;
+  --marbasa-gold-dark: #b58a43;
 
-a {
-  color: inherit;
-}
+  --marbasa-cream: #f1eadc;
+  --marbasa-beige: #e8dfcf;
+  --marbasa-white: #ffffff;
 
-body {
-  line-height: 1.6;
-}
-
-::selection {
-  background: rgba(52, 160, 164, 0.2);
-  color: #073b4c;
-}
-
-button,
-input,
-textarea,
-select {
-  font: inherit;
+  --marbasa-text: #1d2925;
+  --marbasa-muted: #6e746f;
 }
