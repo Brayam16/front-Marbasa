@@ -20,7 +20,11 @@
   </ng-container>
 
   <ng-container *ngIf="account?.role === 'admin'">
-    <h2>{{ editingId ? 'Editar propiedad' : 'Registrar propiedad' }}</h2>
+    <div class="valtor-links">
+      <button type="button" (click)="resetForm(); propertyEditor.scrollIntoView(); propertyEditor.focus()">Nueva propiedad</button>
+      <button type="button" (click)="propertyList.scrollIntoView(); propertyList.focus()">Ver propiedades publicadas</button>
+    </div>
+    <h2 #propertyEditor tabindex="-1">{{ editingId ? 'Editar propiedad' : 'Registrar propiedad' }}</h2>
     <form #propertyForm="ngForm" (ngSubmit)="save()">
       <fieldset [disabled]="busy || loading">
         <h3>01 · Datos de publicación</h3>
@@ -53,24 +57,34 @@
         <h3>03 · Convenio y documentación</h3>
         <div class="property-fields">
           <label>Folio del convenio <input name="folio" [(ngModel)]="folio" maxlength="80"></label>
-          <label>URL del PDF autorizado para consulta pública
-            <input name="publicPdfUrl" [(ngModel)]="publicPdfUrl" maxlength="2048">
+          <label>Archivo del convenio (PDF)
+            <input #pdfInput type="file" accept=".pdf,application/pdf" (change)="selectPdf($event)">
+            <span>Hasta 5 MB.</span>
+            <span *ngIf="pdfError" role="alert">{{ pdfError }}</span>
           </label>
+          <label *ngIf="pdfFile">
+            <span><input type="checkbox" name="publishPdf" [(ngModel)]="publishPdf" required>
+              Autorizo que este PDF se descargue desde la ficha pública.</span>
+          </label>
+          <p *ngIf="existingPdf && !pdfFile">
+            <a [href]="existingPdf" target="_blank" rel="noopener">Consultar el convenio publicado</a>
+          </p>
         </div>
         <div class="valtor-links">
-          <button type="submit" [disabled]="propertyForm.invalid || !!imageError">{{ editingId ? 'Guardar cambios' : 'Publicar propiedad' }}</button>
+          <button type="submit" [disabled]="propertyForm.invalid || !!imageError || !!pdfError || (!!pdfFile && !publishPdf)">{{ editingId ? 'Guardar cambios' : 'Publicar propiedad' }}</button>
           <button *ngIf="editingId" type="button" (click)="resetForm()">Cancelar edición</button>
         </div>
       </fieldset>
     </form>
 
-    <h2>Propiedades publicadas</h2>
+    <h2 #propertyList tabindex="-1">Propiedades publicadas ({{ properties.length }})</h2>
     <p *ngIf="loading" role="status">Cargando propiedades…</p>
     <p *ngIf="!loading && !properties.length">Aún no hay propiedades publicadas.</p>
     <div class="valtor-grid">
       <article *ngFor="let property of properties">
         <h3>{{ property.title }}</h3>
         <p>{{ property.location }} · {{ property.status }}</p>
+        <p *ngIf="property.confidentialityAgreement?.publicDraftPdfUrl">Convenio PDF disponible</p>
         <a [routerLink]="['/propiedades', property.id]">Ver ficha</a>
         <div class="valtor-links">
           <button type="button" [disabled]="busy" (click)="edit(property)">Editar</button>

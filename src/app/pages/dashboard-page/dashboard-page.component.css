@@ -31,3 +31,10 @@ button[type=button]:hover { background: #f6f4ef; }
 @media(max-width: 720px) {
   .property-fields { grid-template-columns: 1fr; }
 }
+input[type="checkbox"] {
+  width: auto;
+}
+
+h2[tabindex] {
+  scroll-margin-top: 120px;
+}

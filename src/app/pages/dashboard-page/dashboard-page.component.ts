@@ -18,6 +18,12 @@ function emptyForm(): PropertyData {
 })
 export class DashboardPageComponent implements OnInit {
   @ViewChild('imageInput') imageInput?: ElementRef<HTMLInputElement>;
+  @ViewChild('pdfInput') pdfInput?: ElementRef<HTMLInputElement>;
+  pdfFile?: File;
+  pdfError = '';
+  publishPdf = false;
+  existingPdf?: string;
+
   readonly operations = propertyOperations.filter(operation => operation !== 'Renta vacacional');
   imageFile?: File;
   existingImage?: string;
@@ -75,7 +81,9 @@ export class DashboardPageComponent implements OnInit {
     this.editingId = id;
     this.form = fields;
     this.folio = fields.confidentialityAgreement?.folio ?? '';
-    this.publicPdfUrl = fields.confidentialityAgreement?.publicDraftPdfUrl ?? '';
+    this.clearPdf();
+    this.existingPdf = confidentialityAgreement?.publicDraftPdfUrl;
+    this.publicPdfUrl = property.hasManagedAgreement ? '' : this.existingPdf ?? '';
     this.deleteCandidate = undefined;
     this.message = '';
     this.error = '';
@@ -103,7 +111,31 @@ export class DashboardPageComponent implements OnInit {
     if (this.imageInput) this.imageInput.nativeElement.value = '';
   }
 
+  selectPdf(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    this.publishPdf = false;
+    this.pdfError = '';
+    this.pdfFile = undefined;
+    if (!file) return;
+    if (!/\.pdf$/i.test(file.name) || file.size > 5 * 1024 * 1024) {
+      this.pdfError = 'Selecciona un PDF de hasta 5 MB.';
+      input.value = '';
+      return;
+    }
+    this.pdfFile = file;
+  }
+
+  private clearPdf(): void {
+    this.pdfFile = undefined;
+    this.pdfError = '';
+    this.publishPdf = false;
+    this.existingPdf = undefined;
+    if (this.pdfInput) this.pdfInput.nativeElement.value = '';
+  }
+
   resetForm(): void {
+    this.clearPdf();
     this.clearImage();
     this.form = emptyForm();
     this.folio = '';
@@ -112,19 +144,20 @@ export class DashboardPageComponent implements OnInit {
   }
 
   save(): void {
-    if (this.busy || this.imageError) return;
+    if (this.busy || this.imageError || this.pdfError || (this.pdfFile && !this.publishPdf)) return;
     this.message = '';
     this.error = '';
     const folio = this.folio.trim();
     const publicDraftPdfUrl = this.publicPdfUrl.trim();
-    if (!folio && publicDraftPdfUrl) {
+    if (!folio && (publicDraftPdfUrl || this.pdfFile)) {
       this.error = 'Indica el folio del convenio para agregar su PDF.';
       return;
     }
 
     const data = { ...this.form, confidentialityAgreement: folio ? { folio, publicDraftPdfUrl } : null };
     const editingId = this.editingId;
-    const operation = editingId ? this.catalog.update(editingId, data, this.imageFile) : this.catalog.create(data, this.imageFile);
+    const operation = editingId ? this.catalog.update(editingId, data, this.imageFile, this.pdfFile)
+      : this.catalog.create(data, this.imageFile, this.pdfFile);
     this.busy = true;
     operation.pipe(finalize(() => this.busy = false)).subscribe({
       next: property => {

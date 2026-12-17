@@ -24,6 +24,7 @@ export interface PropertyData {
 export interface Property extends PropertyData {
   id: string;
   hasManagedImage?: boolean;
+  hasManagedAgreement?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -34,35 +35,43 @@ export class PropertiesService {
 
   list(status?: PropertyOperation) {
     return this.http.get<Property[]>(this.url, { params: status ? { status } : {} }).pipe(
-      map(properties => properties.map(property => this.withImage(property)))
+      map(properties => properties.map(property => this.withFiles(property)))
     );
   }
 
   get(id: string) {
-    return this.http.get<Property>(`${this.url}/${encodeURIComponent(id)}`).pipe(map(property => this.withImage(property)));
+    return this.http.get<Property>(`${this.url}/${encodeURIComponent(id)}`).pipe(map(property => this.withFiles(property)));
   }
 
-  create(property: PropertyData, image?: File) {
-    return this.http.post<Property>(this.url, this.requestBody(property, image), { headers: this.auth.authorization }).pipe(map(saved => this.withImage(saved)));
+  create(property: PropertyData, image?: File, pdf?: File) {
+    return this.http.post<Property>(this.url, this.requestBody(property, image, pdf), { headers: this.auth.authorization }).pipe(map(saved => this.withFiles(saved)));
   }
 
-  update(id: string, property: PropertyData, image?: File) {
-    return this.http.put<Property>(`${this.url}/${encodeURIComponent(id)}`, this.requestBody(property, image), {
+  update(id: string, property: PropertyData, image?: File, pdf?: File) {
+    return this.http.put<Property>(`${this.url}/${encodeURIComponent(id)}`, this.requestBody(property, image, pdf), {
       headers: this.auth.authorization
-    }).pipe(map(saved => this.withImage(saved)));
+    }).pipe(map(saved => this.withFiles(saved)));
   }
 
-  private requestBody(property: PropertyData, image?: File): PropertyData | FormData {
-    if (!image) return property;
+  private requestBody(property: PropertyData, image?: File, pdf?: File): PropertyData | FormData {
+    if (!image && !pdf) return property;
     const form = new FormData();
-    form.append('property', JSON.stringify(property));
-    form.append('imagen', image);
+    form.append('property', JSON.stringify({ ...property, publishAgreementPdf: !!pdf }));
+    if (image) form.append('imagen', image);
+    if (pdf) form.append('convenio', pdf);
     return form;
   }
 
-  private withImage(property: Property): Property {
-    if (!property.hasManagedImage) return property;
-    return { ...property, image: `${this.url}/${encodeURIComponent(property.id)}/image` };
+  private withFiles(property: Property): Property {
+    const url = `${this.url}/${encodeURIComponent(property.id)}`;
+    const agreement = property.confidentialityAgreement;
+    return {
+      ...property,
+      image: property.hasManagedImage ? `${url}/image` : property.image,
+      confidentialityAgreement: property.hasManagedAgreement && agreement
+        ? { ...agreement, publicDraftPdfUrl: `${url}/agreement` }
+        : agreement
+    };
   }
 
   remove(id: string) {
