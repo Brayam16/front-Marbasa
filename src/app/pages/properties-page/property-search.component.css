@@ -1,0 +1,45 @@
+:host { display: block; max-width: 880px; }
+form {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 16px 14px 28px;
+  border-radius: 5px;
+  background: #fffefa;
+  box-shadow: 0 12px 36px #08132220;
+}
+form label {
+  color: var(--marbasa-gold-dark);
+  font-size: .69rem;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  gap: 0;
+}
+label + label { padding-left: 24px; border-left: 1px solid #d8d5cd; }
+form label :is(input,select) {
+  border: 0;
+  background: transparent;
+  min-height: 36px;
+  padding: 4px 0;
+  text-overflow: ellipsis;
+}
+form button {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  background: #12253c;
+  font: 600 .95rem system-ui;
+  height: 58px;
+  padding-inline: 32px;
+  border: none;
+  border-radius: 3px;
+}
+form button:hover { background: #294869; }
+@media(max-width: 740px) {
+  form { grid-template-columns: minmax(0,1fr); padding: 16px 20px; gap: 10px; }
+  label + label { padding: 12px 0 0; border: 0; border-top: 1px solid #ddd8cd; }
+  form button { height: 46px; }
+}

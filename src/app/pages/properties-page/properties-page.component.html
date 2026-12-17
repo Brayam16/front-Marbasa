@@ -1,22 +1,11 @@
-<section class="page-section">
-  <h1>Propiedades</h1>
-  <p>Encuentra opciones ideales para comprar o rentar. Selecciona la categoría que te convenga.</p>
-
-  <div class="property-grid">
-    <article class="property-card">
-      <h2>Casa familiar</h2>
-      <p>3 recámaras · 2 baños · 180 m²</p>
-      <span>MXN $3,480,000</span>
-    </article>
-    <article class="property-card">
-      <h2>Departamento moderno</h2>
-      <p>2 recámaras · 2 baños · 95 m²</p>
-      <span>MXN $2,150,000</span>
-    </article>
-    <article class="property-card">
-      <h2>Local comercial</h2>
-      <p>Espacio en área de alto flujo</p>
-      <span>Renta desde MXN $28,000/mes</span>
-    </article>
+<section class="valtor-intro">
+  <div class="valtor-container">
+    <h1>Explora propiedades</h1>
   </div>
+</section>
+<section class="valtor-container valtor-section" *ngIf="filters | async as filter">
+  <app-property-search [operation]="filter.operation || ''" [query]="filter.query"></app-property-search>
+  <a *ngIf="filter.operation || filter.query" routerLink="/propiedades">Limpiar filtros</a>
+  <app-property-list [status]="filter.operation" [query]="filter.query"></app-property-list>
+  <a routerLink="/contratos">Contratos de confidencialidad</a>
 </section>

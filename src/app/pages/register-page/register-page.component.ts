@@ -4,8 +4,7 @@ import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-register-page',
-  templateUrl: './register-page.component.html',
-  styleUrls: ['./register-page.component.css']
+  templateUrl: './register-page.component.html'
 })
 export class RegisterPageComponent {
   name = '';

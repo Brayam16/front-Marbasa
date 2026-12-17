@@ -1,36 +1,26 @@
-<section class="page-section auth-page auth-hero">
-  <div class="auth-card animate-fade-up">
-    <div class="auth-intro">
-      <span>Empieza tu viaje</span>
-      <h1>Crea tu cuenta Marbasa</h1>
-      <p>Regístrate para guardar favoritos, recibir alertas y administrar tus propiedades con elegancia.</p>
-    </div>
-
-    <form (ngSubmit)="onSubmit()">
-      <label>
-        Nombre completo
-        <input type="text" [(ngModel)]="name" name="name" required />
+<section class="auth-hero">
+  <div class="auth-card">
+    <span class="eyebrow">VALTOR · Área personal</span>
+    <h1>Crea tu cuenta</h1>
+    <p>Regístrate con tu nombre y correo electrónico.</p>
+    <form #access="ngForm" (ngSubmit)="access.valid && onSubmit()">
+      <label>Nombre completo<input name="name" autocomplete="name" [(ngModel)]="name" required></label>
+      <label>Correo electrónico
+        <input type="email" autocomplete="email" name="email" [(ngModel)]="email" placeholder="nombre@ejemplo.com" required email>
+        <small *ngIf="access.submitted && access.controls['email']?.invalid">Escribe un correo válido.</small>
       </label>
-      <label>
-        Correo electrónico
-        <input type="email" [(ngModel)]="email" name="email" required />
-      </label>
-      <label>
-        Contraseña
+      <div>
+        <label for="account-password">Contraseña</label>
         <div class="password-row">
-          <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" name="password" required />
-          <button type="button" class="toggle-password" (click)="togglePassword()" aria-label="Mostrar contraseña">
-            <span *ngIf="showPassword">Ocultar</span>
-            <span *ngIf="!showPassword">Ver</span>
-          </button>
+          <input id="account-password" [type]="showPassword ? 'text' : 'password'" autocomplete="new-password" name="password" [(ngModel)]="password" required>
+          <button type="button" (click)="togglePassword()" aria-controls="account-password">{{ showPassword ? 'Ocultar' : 'Mostrar' }}</button>
         </div>
-      </label>
-
-      <button type="submit" class="button primary">Crear cuenta</button>
-      <button type="button" class="button secondary" routerLink="/login">Ya tengo cuenta</button>
-
-      <p class="error" *ngIf="error">{{ error }}</p>
-      <p class="helper-text">Al registrarte aceptas los términos y condiciones.</p>
+      </div>
+      <p role="alert" *ngIf="access.submitted && access.invalid">Completa los campos marcados.</p>
+      <p role="alert" *ngIf="error">{{ error }}</p>
+      <button type="submit" class="primary">Crear cuenta</button>
+      <p>Al registrarte aceptas los términos y condiciones.</p>
     </form>
+    <p class="switch-account">¿Ya tienes cuenta? <a routerLink="/login">Inicia sesión</a></p>
   </div>
 </section>

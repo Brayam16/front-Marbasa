@@ -1,27 +1,4 @@
-.page-section {
-  padding: 50px 0;
-}
-
-.property-grid {
-  display: grid;
-  gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  margin-top: 24px;
-}
-
-.property-card {
-  background: white;
-  padding: 24px;
-  border-radius: 18px;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
-}
-
-.property-card h2 {
-  margin-top: 0;
-}
-
-.property-card span {
-  display: inline-block;
-  margin-top: 16px;
-  font-weight: 700;
-}
+.valtor-intro { padding-bottom: 104px; }
+.valtor-section { padding-top: 0; }
+app-property-search { margin: -42px 0 28px; position: relative; }
+app-property-list { display: block; margin: 32px 0 56px; }

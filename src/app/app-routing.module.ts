@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { ContractsPageComponent } from './pages/contracts-page/contracts-page.component';
 
 /* =========================================================
    PÁGINAS GENERALES
@@ -42,25 +43,15 @@ import { DashboardPageComponent }
 import { PropertyDetailPageComponent }
   from './pages/property-detail-page/property-detail-page.component';
 
-import { BuyPageComponent }
-  from './pages/buy-page/buy-page.component';
 
-import { RentPageComponent }
-  from './pages/rent-page/rent-page.component';
 
-import { VacationRentalPageComponent }
-  from './pages/vacation-rental-page/vacation-rental-page.component';
 
 
 /* =========================================================
-   MARBASA
+   VALTOR
 ========================================================= */
 
-import { SellPropertyPageComponent }
-  from './pages/sell-property-page/sell-property-page.component';
 
-import { InvestPageComponent }
-  from './pages/invest-page/invest-page.component';
 
 import { ServicesPageComponent }
   from './pages/services-page/services-page.component';
@@ -104,7 +95,8 @@ const routes: Routes = [
 
   {
     path: 'comprar',
-    component: BuyPageComponent
+    redirectTo: 'propiedades',
+    pathMatch: 'full'
   },
 
 
@@ -114,7 +106,8 @@ const routes: Routes = [
 
   {
     path: 'rentar',
-    component: RentPageComponent
+    redirectTo: 'propiedades',
+    pathMatch: 'full'
   },
 
 
@@ -124,7 +117,8 @@ const routes: Routes = [
 
   {
     path: 'renta-vacacional',
-    component: VacationRentalPageComponent
+    redirectTo: 'propiedades',
+    pathMatch: 'full'
   },
 
 
@@ -134,7 +128,8 @@ const routes: Routes = [
 
   {
     path: 'vender',
-    component: SellPropertyPageComponent
+    redirectTo: 'contacto',
+    pathMatch: 'full'
   },
 
 
@@ -144,7 +139,8 @@ const routes: Routes = [
 
   {
     path: 'invertir',
-    component: InvestPageComponent
+    redirectTo: 'servicios',
+    pathMatch: 'full'
   },
 
 
@@ -217,6 +213,11 @@ const routes: Routes = [
   /* =======================================================
      RUTA NO ENCONTRADA
   ======================================================== */
+
+  {
+    path: 'contratos',
+    component: ContractsPageComponent
+  },
 
   {
     path: '**',

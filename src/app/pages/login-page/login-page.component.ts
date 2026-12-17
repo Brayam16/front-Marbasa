@@ -4,8 +4,7 @@ import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-login-page',
-  templateUrl: './login-page.component.html',
-  styleUrls: ['./login-page.component.css']
+  templateUrl: './login-page.component.html'
 })
 export class LoginPageComponent {
   email = '';
@@ -21,7 +20,7 @@ export class LoginPageComponent {
       next: response => {
         localStorage.setItem('token', response.token);
         localStorage.setItem('userName', response.user.name);
-        this.router.navigate(['/welcome']);
+        this.router.navigate([response.user.role === 'admin' ? '/dashboard' : '/welcome']);
       },
       error: err => {
         this.error = err.error?.error || 'Error en el inicio de sesión';

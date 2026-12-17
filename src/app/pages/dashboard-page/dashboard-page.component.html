@@ -1,26 +1,89 @@
-<section class="dashboard-page auth-hero">
-  <div class="dashboard-card animate-fade-up">
-    <div class="dashboard-header">
-      <span>Panel de control</span>
-      <h1>Bienvenido de nuevo, {{ userName }}</h1>
-    </div>
-
-    <p>Accede a tus búsquedas guardadas, revisa tus propiedades favoritas y contacta directamente con nuestro equipo premium.</p>
-
-    <div class="dashboard-actions">
-      <a routerLink="/propiedades" class="button primary">Ver propiedades</a>
-      <a routerLink="/contacto" class="button secondary">Contactar</a>
-    </div>
-
-    <div class="dashboard-grid">
-      <article>
-        <strong>Favoritos</strong>
-        <p>Revisa tus casas y departamentos guardados rápidamente.</p>
-      </article>
-      <article>
-        <strong>Alertas</strong>
-        <p>Activa notificaciones para nuevas propiedades que coincidan con tu búsqueda.</p>
-      </article>
-    </div>
+<section class="valtor-intro">
+  <div class="valtor-container">
+    <h1>{{ account?.role === 'admin' ? 'Administrar propiedades' : 'Mi cuenta' }}</h1>
+    <p *ngIf="account">Hola, {{ account.name }}.</p>
   </div>
+</section>
+
+<section class="valtor-container valtor-section">
+  <p *ngIf="checkingAccount" role="status">Verificando sesión…</p>
+  <p *ngIf="error" role="alert">{{ error }}</p>
+  <p *ngIf="message" role="status">{{ message }}</p>
+
+  <ng-container *ngIf="!checkingAccount && !account">
+    <a class="valtor-cta" routerLink="/login">Iniciar sesión</a>
+  </ng-container>
+
+  <ng-container *ngIf="account?.role === 'user'">
+    <p>Tu cuenta permite consultar el catálogo de VALTOR.</p>
+    <a class="valtor-cta" routerLink="/propiedades">Ver propiedades</a>
+  </ng-container>
+
+  <ng-container *ngIf="account?.role === 'admin'">
+    <h2>{{ editingId ? 'Editar propiedad' : 'Registrar propiedad' }}</h2>
+    <form #propertyForm="ngForm" (ngSubmit)="save()">
+      <fieldset [disabled]="busy || loading">
+        <h3>01 · Datos de publicación</h3>
+        <div class="property-fields">
+          <label>Título <input id="property-title" placeholder="Ej. Casa con terraza en Mérida" name="title" [(ngModel)]="form.title" maxlength="160" required></label>
+          <label>Ubicación <input name="location" placeholder="Colonia, ciudad y estado" [(ngModel)]="form.location" maxlength="160" required></label>
+          <label>Precio y moneda <input placeholder="Ej. $3,500,000 MXN" name="price" [(ngModel)]="form.price" maxlength="80" required></label>
+          <label>Tipo de inmueble <input name="type" [(ngModel)]="form.type" maxlength="80" required></label>
+          <label>Operación
+            <select name="status" [(ngModel)]="form.status" required>
+              <option *ngFor="let status of formOperations" [value]="status">{{ status }}</option>
+            </select>
+          </label>
+          <label>Imagen principal
+            <input #imageInput type="file" accept="image/jpeg,image/png,image/webp" (change)="selectImage($event)" aria-describedby="property-image-info">
+            <span id="property-image-info">JPG, PNG o WebP de hasta 5 MB.</span>
+            <span *ngIf="existingImage && !imageFile">Se conservará la imagen publicada.</span>
+            <span *ngIf="imageError" role="alert">{{ imageError }}</span>
+          </label>
+          </div>
+        <h3>02 · Características del inmueble</h3>
+        <div class="property-fields features">
+          <label>Recámaras <input type="number" name="bedrooms" [(ngModel)]="form.bedrooms" min="0" step="1"></label>
+          <label>Baños <input type="number" name="bathrooms" [(ngModel)]="form.bathrooms" min="0" step="any"></label>
+          <label>Superficie en m² <input type="number" name="area" [(ngModel)]="form.area" min="0" step="any"></label>
+          <label class="property-description">Descripción
+            <textarea name="description" rows="5" [(ngModel)]="form.description" maxlength="5000" required></textarea>
+          </label>
+          </div>
+        <h3>03 · Convenio y documentación</h3>
+        <div class="property-fields">
+          <label>Folio del convenio <input name="folio" [(ngModel)]="folio" maxlength="80"></label>
+          <label>URL del PDF autorizado para consulta pública
+            <input name="publicPdfUrl" [(ngModel)]="publicPdfUrl" maxlength="2048">
+          </label>
+        </div>
+        <div class="valtor-links">
+          <button type="submit" [disabled]="propertyForm.invalid || !!imageError">{{ editingId ? 'Guardar cambios' : 'Publicar propiedad' }}</button>
+          <button *ngIf="editingId" type="button" (click)="resetForm()">Cancelar edición</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <h2>Propiedades publicadas</h2>
+    <p *ngIf="loading" role="status">Cargando propiedades…</p>
+    <p *ngIf="!loading && !properties.length">Aún no hay propiedades publicadas.</p>
+    <div class="valtor-grid">
+      <article *ngFor="let property of properties">
+        <h3>{{ property.title }}</h3>
+        <p>{{ property.location }} · {{ property.status }}</p>
+        <a [routerLink]="['/propiedades', property.id]">Ver ficha</a>
+        <div class="valtor-links">
+          <button type="button" [disabled]="busy" (click)="edit(property)">Editar</button>
+          <button type="button" class="danger" [disabled]="busy" (click)="deleteCandidate = property">Eliminar</button>
+        </div>
+        <div *ngIf="deleteCandidate?.id === property.id">
+          <p>¿Eliminar «{{ property.title }}» del catálogo?</p>
+          <div class="valtor-links">
+            <button type="button" class="danger" [disabled]="busy" (click)="remove()">Confirmar eliminación</button>
+            <button type="button" [disabled]="busy" (click)="deleteCandidate = undefined">Cancelar</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </ng-container>
 </section>

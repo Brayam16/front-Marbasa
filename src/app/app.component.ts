@@ -40,10 +40,11 @@ import { Router } from '@angular/router';
             <div class="brand-logo-wrapper">
 
               <img
-                src="assets/images/marbasa-logo.png"
-                alt="MARBASA Grupo Inmobiliario"
+                src="assets/images/valtor-marca.png"
+                alt="VALTOR Grupo Empresarial Inmobiliario"
                 class="brand-logo"
               />
+              <span>VALTOR</span>
 
             </div>
 
@@ -71,60 +72,9 @@ import { Router } from '@angular/router';
             </a>
 
 
-            <!-- COMPRAR -->
+            <a routerLink="/propiedades" routerLinkActive="active" (click)="closeMenu()">Propiedades</a>
 
-            <a
-              routerLink="/comprar"
-              routerLinkActive="active"
-              (click)="closeMenu()"
-            >
-              Comprar
-            </a>
-
-
-            <!-- RENTAR -->
-
-            <a
-              routerLink="/rentar"
-              routerLinkActive="active"
-              (click)="closeMenu()"
-            >
-              Rentar
-            </a>
-
-
-            <!-- RENTA VACACIONAL -->
-
-            <a
-              routerLink="/renta-vacacional"
-              routerLinkActive="active"
-              (click)="closeMenu()"
-            >
-              Renta vacacional
-            </a>
-
-
-            <!-- VENDER -->
-
-            <a
-              routerLink="/vender"
-              routerLinkActive="active"
-              (click)="closeMenu()"
-            >
-              Vender
-            </a>
-
-
-            <!-- INVERTIR -->
-
-            <a
-              routerLink="/invertir"
-              routerLinkActive="active"
-              (click)="closeMenu()"
-            >
-              Invertir
-            </a>
-
+            
 
             <!-- SERVICIOS -->
 
@@ -133,7 +83,7 @@ import { Router } from '@angular/router';
               routerLinkActive="active"
               (click)="closeMenu()"
             >
-              Servicios
+              Divisiones
             </a>
 
 
@@ -168,21 +118,13 @@ import { Router } from '@angular/router';
               *ngIf="isLoggedIn"
             >
 
-              <a
-                routerLink="/welcome"
-                routerLinkActive="active"
-                (click)="closeMenu()"
-              >
-                Perfil
-              </a>
-
 
               <a
                 routerLink="/dashboard"
                 routerLinkActive="active"
                 (click)="closeMenu()"
               >
-                Dashboard
+                Mi cuenta
               </a>
 
             </div>
@@ -212,17 +154,6 @@ import { Router } from '@angular/router';
               Cerrar sesión
             </button>
 
-
-            <!-- CTA SOLO MOBILE -->
-
-            <a
-              routerLink="/contacto"
-              class="mobile-advisor-button"
-              (click)="closeMenu()"
-            >
-              Hablar con un asesor
-            </a>
-
           </nav>
 
 
@@ -231,15 +162,6 @@ import { Router } from '@angular/router';
           ====================================================== -->
 
           <div class="header-actions">
-
-            <!-- CTA DESKTOP -->
-
-            <a
-              routerLink="/contacto"
-              class="advisor-button"
-            >
-              Hablar con un asesor
-            </a>
 
 
             <!-- MENU MOBILE -->
@@ -250,7 +172,7 @@ import { Router } from '@angular/router';
               [class.active]="menuOpen"
               (click)="toggleMenu()"
               [attr.aria-expanded]="menuOpen"
-              aria-label="Abrir menú"
+              [attr.aria-label]="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
             >
 
               <span></span>
@@ -298,21 +220,16 @@ import { Router } from '@angular/router';
               <a routerLink="/">
 
                 <img
-                  src="assets/images/marbasa-logo.png"
-                  alt="MARBASA Grupo Inmobiliario"
+                  src="assets/images/valtor-marca.png"
+                  alt="VALTOR Grupo Empresarial Inmobiliario"
                   class="footer-logo"
                 />
 
               </a>
 
               <p>
-                Transformamos propiedades en experiencias,
-                patrimonio y oportunidades inmobiliarias.
+                Visión que construye patrimonio.
               </p>
-
-              <span class="footer-location">
-                Acapulco · México
-              </span>
 
             </div>
 
@@ -327,18 +244,6 @@ import { Router } from '@angular/router';
                 Propiedades
               </span>
 
-              <a routerLink="/comprar">
-                Comprar
-              </a>
-
-              <a routerLink="/rentar">
-                Rentar
-              </a>
-
-              <a routerLink="/renta-vacacional">
-                Renta vacacional
-              </a>
-
               <a routerLink="/propiedades">
                 Ver todas
               </a>
@@ -347,13 +252,13 @@ import { Router } from '@angular/router';
 
 
             <!-- =================================================
-                 MARBASA
+                 VALTOR
             ================================================== -->
 
             <div class="footer-column">
 
               <span class="footer-title">
-                MARBASA
+                VALTOR
               </span>
 
               <a routerLink="/nosotros">
@@ -361,15 +266,7 @@ import { Router } from '@angular/router';
               </a>
 
               <a routerLink="/servicios">
-                Servicios
-              </a>
-
-              <a routerLink="/vender">
-                Vender mi propiedad
-              </a>
-
-              <a routerLink="/invertir">
-                Invertir
+                Divisiones
               </a>
 
             </div>
@@ -389,17 +286,9 @@ import { Router } from '@angular/router';
                 Hablar con un asesor
               </a>
 
-              <a routerLink="/contacto">
-                Solicitar información
+              <a routerLink="/contratos">
+                Contratos de confidencialidad
               </a>
-
-              <span>
-                Acapulco, México
-              </span>
-
-              <span>
-                Grupo Inmobiliario
-              </span>
 
             </div>
 
@@ -413,22 +302,9 @@ import { Router } from '@angular/router';
           <div class="footer-bottom">
 
             <p>
-              © 2026 MARBASA Grupo Inmobiliario.
+              © 2026 VALTOR Grupo Empresarial Inmobiliario.
               Todos los derechos reservados.
             </p>
-
-
-            <div class="footer-legal">
-
-              <a href="#">
-                Aviso de privacidad
-              </a>
-
-              <a href="#">
-                Términos y condiciones
-              </a>
-
-            </div>
 
           </div>
 
@@ -443,32 +319,14 @@ import { Router } from '@angular/router';
     `
 
       /* =========================================================
-         MARBASA
-         VERDE OSCURO + ORO CHAMPÁN + BLANCO
+         VALTOR
+         AZUL NOCHE, ORO MATE Y MARFIL
       ========================================================== */
 
       :host {
         display: block;
 
-        --green: #07382f;
-        --green-dark: #022b24;
-        --green-deep: #011f1a;
-        --green-soft: #0d493e;
-
-        --gold: #d2aa63;
-        --gold-light: #e5c989;
-        --gold-dark: #ad8647;
-
-        --white: #ffffff;
-        --cream: #f5f1e9;
-
-        --text: #162c27;
-        --muted: #72807b;
-
-        font-family:
-          Arial,
-          Helvetica,
-          sans-serif;
+        font-family: system-ui, sans-serif;
       }
 
 
@@ -507,10 +365,10 @@ import { Router } from '@angular/router';
         width: 100%;
 
         background:
-          rgba(2, 43, 36, 0.97);
+          rgba(13, 25, 43, 0.97);
 
         border-bottom:
-          1px solid rgba(210, 170, 99, 0.15);
+          1px solid rgba(210, 174, 109, 0.15);
 
         transition:
           background 300ms ease,
@@ -521,7 +379,7 @@ import { Router } from '@angular/router';
 
       .site-header.scrolled {
         background:
-          rgba(2, 43, 36, 0.985);
+          rgba(13, 25, 43, 0.985);
 
         backdrop-filter: blur(18px);
 
@@ -639,7 +497,7 @@ import { Router } from '@angular/router';
 
         height: 1px;
 
-        background: var(--gold);
+        background: var(--marbasa-gold);
 
         transform: scaleX(0);
 
@@ -654,7 +512,7 @@ import { Router } from '@angular/router';
       .nav-links > a.active,
       .user-navigation a:hover,
       .user-navigation a.active {
-        color: var(--gold-light);
+        color: var(--marbasa-gold-light);
       }
 
 
@@ -678,7 +536,7 @@ import { Router } from '@angular/router';
 
       .login-link {
         color:
-          var(--gold) !important;
+          var(--marbasa-gold) !important;
       }
 
 
@@ -689,13 +547,13 @@ import { Router } from '@angular/router';
           10px 12px;
 
         border:
-          1px solid rgba(210, 170, 99, 0.55);
+          1px solid rgba(210, 174, 109, 0.55);
 
         background:
           transparent;
 
         color:
-          var(--gold-light);
+          var(--marbasa-gold-light);
 
         cursor: pointer;
 
@@ -714,10 +572,10 @@ import { Router } from '@angular/router';
 
       .logout-button:hover {
         background:
-          var(--gold);
+          var(--marbasa-gold);
 
         color:
-          var(--green-dark);
+          var(--marbasa-navy-dark);
       }
 
 
@@ -739,61 +597,6 @@ import { Router } from '@angular/router';
       /* =========================================================
          BOTÓN ASESOR
       ========================================================== */
-
-      .advisor-button {
-        min-height: 44px;
-
-        padding:
-          0 17px;
-
-        display:
-          inline-flex;
-
-        align-items:
-          center;
-
-        justify-content:
-          center;
-
-        background:
-          var(--gold);
-
-        color:
-          var(--green-dark);
-
-        text-decoration:
-          none;
-
-        font-size:
-          0.67rem;
-
-        font-weight:
-          700;
-
-        letter-spacing:
-          0.07em;
-
-        text-transform:
-          uppercase;
-
-        border:
-          1px solid var(--gold);
-
-        transition:
-          all 250ms ease;
-      }
-
-
-      .advisor-button:hover {
-        background:
-          var(--gold-light);
-
-        border-color:
-          var(--gold-light);
-
-        transform:
-          translateY(-1px);
-      }
 
 
       /* =========================================================
@@ -826,7 +629,7 @@ import { Router } from '@angular/router';
         height: 1px;
 
         background:
-          var(--gold);
+          var(--marbasa-gold);
 
         transition:
           250ms ease;
@@ -862,11 +665,6 @@ import { Router } from '@angular/router';
       }
 
 
-      .mobile-advisor-button {
-        display: none;
-      }
-
-
       /* =========================================================
          MAIN
       ========================================================== */
@@ -884,13 +682,13 @@ import { Router } from '@angular/router';
 
       .site-footer {
         background:
-          var(--green-deep);
+          var(--marbasa-navy-deep);
 
         color:
           rgba(255, 255, 255, 0.7);
 
         border-top:
-          1px solid rgba(210, 170, 99, 0.18);
+          1px solid rgba(210, 174, 109, 0.18);
       }
 
 
@@ -975,7 +773,7 @@ import { Router } from '@angular/router';
 
       .footer-location {
         color:
-          var(--gold);
+          var(--marbasa-gold);
 
         font-family:
           Georgia,
@@ -1014,7 +812,7 @@ import { Router } from '@angular/router';
           9px;
 
         color:
-          var(--gold);
+          var(--marbasa-gold);
 
         font-size:
           0.68rem;
@@ -1050,7 +848,7 @@ import { Router } from '@angular/router';
 
       .footer-column a:hover {
         color:
-          var(--gold-light);
+          var(--marbasa-gold-light);
       }
 
 
@@ -1117,7 +915,7 @@ import { Router } from '@angular/router';
 
       .footer-legal a:hover {
         color:
-          var(--gold);
+          var(--marbasa-gold);
       }
 
 
@@ -1143,15 +941,6 @@ import { Router } from '@angular/router';
 
           font-size:
             0.62rem;
-        }
-
-
-        .advisor-button {
-          padding:
-            0 13px;
-
-          font-size:
-            0.61rem;
         }
 
 
@@ -1213,7 +1002,7 @@ import { Router } from '@angular/router';
             0;
 
           background:
-            rgba(1, 31, 26, 0.995);
+            rgba(8, 19, 34, 0.995);
 
           transform:
             translateX(100%);
@@ -1317,59 +1106,6 @@ import { Router } from '@angular/router';
         .menu-button {
           display:
             flex;
-        }
-
-
-        .advisor-button {
-          display:
-            none;
-        }
-
-
-        .mobile-advisor-button {
-          display:
-            inline-flex !important;
-
-          width:
-            100% !important;
-
-          min-height:
-            54px;
-
-          margin-top:
-            25px;
-
-          align-items:
-            center;
-
-          justify-content:
-            center;
-
-          background:
-            var(--gold);
-
-          color:
-            var(--green-dark) !important;
-
-          border:
-            0 !important;
-
-          font-family:
-            Arial,
-            Helvetica,
-            sans-serif !important;
-
-          font-size:
-            0.75rem !important;
-
-          font-weight:
-            700 !important;
-
-          letter-spacing:
-            0.08em !important;
-
-          text-transform:
-            uppercase !important;
         }
 
 
@@ -1501,6 +1237,17 @@ import { Router } from '@angular/router';
          ACCESIBILIDAD
       ========================================================== */
 
+      
+      .brand-logo-wrapper { gap: 10px; color: #efcf92; font: 22px Georgia, serif; letter-spacing: .14em; }
+      .brand .brand-logo { width: 54px; }
+      .footer-brand .footer-logo { width: 94px; }
+      @media (min-width: 1151px) {
+        .header-container { width: min(88%, 1280px); }
+        .nav-links { justify-content: flex-end; gap: 18px; }
+        .nav-links > a, .user-navigation a { font-size: .76rem; letter-spacing: .07em; }
+        .nav-links .login-link { border: 1px solid #d2ae6d99; padding: 11px 21px; border-radius: 4px; }
+        .header-actions { display: none; }
+      }
       @media (prefers-reduced-motion: reduce) {
 
         *,

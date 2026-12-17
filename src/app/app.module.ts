@@ -1,7 +1,10 @@
+import { PropertySearchComponent } from './pages/properties-page/property-search.component';
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { HttpClientModule } from '@angular/common/http';
+
+import { PropertyListComponent } from './pages/properties-page/property-list.component';
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
@@ -32,28 +35,12 @@ import { DashboardPageComponent } from './pages/dashboard-page/dashboard-page.co
 import { PropertyDetailPageComponent }
   from './pages/property-detail-page/property-detail-page.component';
 
-import { BuyPageComponent }
-  from './pages/buy-page/buy-page.component';
-
-import { RentPageComponent }
-  from './pages/rent-page/rent-page.component';
-
-import { VacationRentalPageComponent }
-  from './pages/vacation-rental-page/vacation-rental-page.component';
-
 /* =========================================================
-   MARBASA
+   VALTOR
 ========================================================= */
-
-import { SellPropertyPageComponent }
-  from './pages/sell-property-page/sell-property-page.component';
-
-import { InvestPageComponent }
-  from './pages/invest-page/invest-page.component';
 
 import { ServicesPageComponent }
   from './pages/services-page/services-page.component';
-
 
 @NgModule({
 
@@ -75,7 +62,6 @@ import { ServicesPageComponent }
 
     ContactPageComponent,
 
-
     /* Autenticación */
 
     LoginPageComponent,
@@ -86,28 +72,15 @@ import { ServicesPageComponent }
 
     DashboardPageComponent,
 
-
     /* Propiedades */
 
     PropertyDetailPageComponent,
 
-    BuyPageComponent,
-
-    RentPageComponent,
-
-    VacationRentalPageComponent,
-
-
-    /* Servicios MARBASA */
-
-    SellPropertyPageComponent,
-
-    InvestPageComponent,
+    /* Servicios VALTOR */
 
     ServicesPageComponent
 
   ],
-
 
   /* =======================================================
      MÓDULOS
@@ -121,19 +94,20 @@ import { ServicesPageComponent }
 
     HttpClientModule,
 
+    PropertySearchComponent,
+    PropertyListComponent,
+
     AppRoutingModule,
 
     CoreModule
 
   ],
 
-
   /* =======================================================
      PROVIDERS
   ======================================================== */
 
   providers: [],
-
 
   /* =======================================================
      BOOTSTRAP
